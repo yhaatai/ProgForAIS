@@ -61,6 +61,7 @@ namespace WinFormsApp1
             if (!int.TryParse(textId.Text, out id))
             {
                 MessageBox.Show("ВВЕДИ ID");
+                return;
             }
             String Nname = textName.Text;
             int Nage;
