@@ -11,7 +11,7 @@ namespace ConsoleUI
             Logic logic = new Logic();
             logic.AddSims("Майдар", 20, "М");
             logic.AddSims("Коля", 20, "М");
-            logic.AddSims("Надя", 15, "Ж");ц
+            logic.AddSims("Надя", 15, "Ж");
 
             while (true)
             {
