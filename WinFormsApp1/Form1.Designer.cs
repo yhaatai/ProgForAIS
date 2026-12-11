@@ -44,6 +44,8 @@
             buttonUpdate = new Button();
             buttonGetAdult = new Button();
             buttonGetsex = new Button();
+            dataGridView1 = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // buttonAdd
@@ -185,6 +187,16 @@
             buttonGetsex.UseVisualStyleBackColor = false;
             buttonGetsex.Click += buttonGetsex_Click;
             // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Location = new Point(326, 241);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.Size = new Size(707, 188);
+            dataGridView1.TabIndex = 16;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -192,6 +204,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1074, 482);
+            Controls.Add(dataGridView1);
             Controls.Add(buttonGetsex);
             Controls.Add(buttonGetAdult);
             Controls.Add(buttonUpdate);
@@ -210,6 +223,7 @@
             DoubleBuffered = true;
             Name = "Form1";
             Text = "Form1";
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -232,5 +246,6 @@
         private Button button2;
         private Button buttonGetAdult;
         private Button buttonGetsex;
+        private DataGridView dataGridView1;
     }
 }

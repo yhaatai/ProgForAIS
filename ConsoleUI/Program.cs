@@ -1,6 +1,8 @@
 ﻿using Core;
 using System;
 using System.Xml.Linq;
+using DataAccessLayer;
+
 
 namespace ConsoleUI
 {
@@ -8,13 +10,13 @@ namespace ConsoleUI
     {
         static void Main(string[] args)
         {
-            Logic logic = new Logic();
-            logic.AddSims("Майдар", 20, "М");
-            logic.AddSims("Коля", 20, "М");
-            logic.AddSims("Надя", 15, "Ж");
+            DataContext context = new DataContext();
+            Logic logic = new Logic(new EntityRepository<Sim>(context));
+            //Logic logic = new Logic(new DapperRepository<Sim>());
 
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("");
                 Console.WriteLine("========================================");
                 Console.WriteLine("       УПРАВЛЕНИЕ СИМАМИ");
@@ -31,6 +33,7 @@ namespace ConsoleUI
                 if (!int.TryParse(Console.ReadLine(), out x))
                 {
                     Console.WriteLine("Error: введите число!");
+                    Console.ReadLine();
                     continue;
                 }
                 if (x == 1)
@@ -40,6 +43,7 @@ namespace ConsoleUI
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         Console.WriteLine("Error: введите корректное имя");
+                        Console.ReadLine();
                         continue;
                     }
 
@@ -48,10 +52,11 @@ namespace ConsoleUI
                     if (!int.TryParse(Console.ReadLine(), out age))
                     {
                         Console.WriteLine("Error: введите число");
+                        Console.ReadLine();
                         continue;
                     }
 
-                    Console.Write("введите пол: ");
+                    Console.Write("введите пол (М или Ж): ");
                     string sex = Console.ReadLine();
 
                     logic.AddSims(name, age, sex);
@@ -60,12 +65,19 @@ namespace ConsoleUI
                 else if (x == 2)
                 {
                     Console.Write("введите ID: ");
+                    var sims = logic.GetSims();
+                    foreach (var sim in sims)
+                    {
+                        Console.WriteLine(sim.ToString());
+                    }
                     int id;
                     if (!int.TryParse(Console.ReadLine(), out id))
                     {
                         Console.WriteLine("Error: введите число");
+                        Console.ReadLine();
                         continue;
                     }
+
                     logic.RemoveSims(id);
                 }
                 else if (x == 3)
@@ -75,14 +87,21 @@ namespace ConsoleUI
                     {
                         Console.WriteLine(sim.ToString());
                     }
+                    Console.ReadLine();
                 }
                 else if (x == 4)
                 {
-                    Console.Write("введите ID");
+                    var sims = logic.GetSims();
+                    foreach (var sim in sims)
+                    {
+                        Console.WriteLine(sim.ToString());
+                    }
+                    Console.Write("введите ID: ");
                     int id;
                     if (!int.TryParse(Console.ReadLine(), out id))
                     {
                         Console.WriteLine("Error: введите число");
+                        Console.ReadLine();
                         continue;
                     }
 
@@ -91,6 +110,7 @@ namespace ConsoleUI
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         Console.WriteLine("Error: введите корректное имя");
+                        Console.ReadLine();
                         continue;
                     }
 
@@ -99,14 +119,16 @@ namespace ConsoleUI
                     if (!int.TryParse(Console.ReadLine(), out age))
                     {
                         Console.WriteLine("Error: введите число");
+                        Console.ReadLine();
                         continue;
                     }
 
-                    Console.Write("введите новый пол: ");
+                    Console.Write("введите новый пол (М или Ж): ");
                     string sex = Console.ReadLine();
                     if (string.IsNullOrWhiteSpace(sex))
                     {
                         Console.WriteLine("Error: введите корректный пол");
+                        Console.ReadLine();
                         continue;
                     }
 
@@ -114,7 +136,12 @@ namespace ConsoleUI
                 }
                 else if (x == 5)
                 {
-                    Console.Write("введите пол: ");
+                    var simss = logic.GetSims();
+                    foreach (var sim in simss)
+                    {
+                        Console.WriteLine(sim.ToString());
+                    }
+                    Console.Write("введите пол (М или Ж): ");
                     string sex = Console.ReadLine();
                     if (string.IsNullOrWhiteSpace(sex))
                     {
@@ -126,6 +153,7 @@ namespace ConsoleUI
                     {
                         Console.WriteLine(sim.ToString()); // Печатаем каждого
                     }
+                    Console.ReadLine();
                 }
                 else if (x == 6)
                 {
@@ -141,11 +169,14 @@ namespace ConsoleUI
                             Console.WriteLine(sim.ToString());
                         }
                     }
+                    Console.ReadLine();
                 }
                 else
                 {
                     Console.WriteLine("введите число от 1 до 6");
+                    Console.ReadLine();
                 }
+                
             }
         }
     }

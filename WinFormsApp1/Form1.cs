@@ -1,5 +1,6 @@
 
 using Core;
+using DataAccessLayer;
 using System;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -9,10 +10,13 @@ namespace WinFormsApp1
 {
     public partial class Form1 : Form
     {
-        private Logic logic = new Logic();
+        private Logic logic;
         public Form1()
         {
             InitializeComponent();
+            DataContext context = new DataContext();
+            logic = new Logic(new EntityRepository<Sim>(context));
+            //logic = new Logic(new DapperRepository<Sim>());
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
@@ -27,6 +31,8 @@ namespace WinFormsApp1
             textAge.Clear();
             textSex.Clear();
             textId.Clear();
+
+            dataGridView1.DataSource = logic.GetSims();
         }
 
         private void buttonAdd_Click(object sender, EventArgs e)
@@ -37,22 +43,19 @@ namespace WinFormsApp1
             {
                 MessageBox.Show("ВВЕДИ ЧИСЛО");
             }
-            
-            
+
             string sex = textSex.Text;
             logic.AddSims(name, age, sex);
             textName.Clear();
             textAge.Clear();
             textSex.Clear();
             textId.Clear();
+
+            dataGridView1.DataSource = logic.GetSims();
         }
         private void buttonShow_Click(object sender, EventArgs e)
         {
-            listSims.Items.Clear();
-            foreach (var sim in logic.GetSims())
-            {
-                listSims.Items.Add(sim.ToString());
-            }
+            dataGridView1.DataSource = logic.GetSims();
         }
 
         private void buttonUpdate_Click(object sender, EventArgs e)
@@ -79,29 +82,20 @@ namespace WinFormsApp1
             textAge.Clear();
             textSex.Clear();
             textId.Clear();
+
+            dataGridView1.DataSource = logic.GetSims();
         }
 
         private void buttonGetsex_Click(object sender, EventArgs e)
         {
             String sex = textSex.Text;
-            listSims.Items.Clear();
-            foreach (var sim in logic.GetSex(sex))
-            {
-                listSims.Items.Add(sim.ToString());
-            }
+            dataGridView1.DataSource = logic.GetSex(sex);
         }
 
         private void buttonGetAdult_Click(object sender, EventArgs e)
         {
-            listSims.Items.Clear();
-            foreach (var sim in logic.GetAdult())
-            {
-                listSims.Items.Add(sim.ToString());
-            }
+            dataGridView1.DataSource = logic.GetAdult();
         }
-
-
-
 
         // мусор
         private void textId_TextChanged(object sender, EventArgs e)
@@ -117,6 +111,9 @@ namespace WinFormsApp1
 
         }
 
-        
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+      
+        }
     }
 }
