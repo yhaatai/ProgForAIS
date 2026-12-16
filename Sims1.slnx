@@ -2,5 +2,6 @@
   <Project Path="ConsoleUI/ConsoleUI.csproj" />
   <Project Path="Core/Core.csproj" />
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="2cc060e7-71f0-4995-94ff-851baaf05679" />
+  <Project Path="Shared/Shared.csproj" Id="8a44c3c6-3f3c-4fd5-b964-2f8af7238223" />
   <Project Path="WinFormsApp1/WinFormsApp1.csproj" Id="20e09f7a-c62c-4d8e-b646-65dca873b39f" />
 </Solution>

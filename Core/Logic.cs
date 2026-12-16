@@ -1,113 +1,60 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Xml.Linq;
+using Shared;
 
 namespace Core
-
 {
-    public class Logic
+    /// <summary>
+    /// Фасад для CRUD-операций над симами.
+    /// Сам ничего не знает про EF/Dapper — работает только через IRepository.
+    /// </summary>
+    public class Logic : ILogic
     {
-        private IRepository<Sim> _repository;
-
-        // Теперь Logic принимает репозиторий снаружи
+        private readonly IRepository<Sim> _repository;
         public Logic(IRepository<Sim> repository)
         {
             _repository = repository;
         }
 
         /// <summary>
-        /// Добавляет нового сима в динамический массив _sims
+        /// Добавляет нового сима.
         /// </summary>
-        /// <param name="name">Имя сима</param>
-        /// <param name="age">Возраст сима</param>
-        /// <param name="sex">Пол сима</param>
         public void AddSims(string name, int age, string sex)
         {
             Sim sim = new Sim(0, name, age, sex);
             _repository.Create(sim);
         }
-        /// <summary>
-        /// Возвращает список всех симов из _sims
-        /// </summary>
-        /// <returns>Возвращает список симов</returns>
 
+        /// <summary>
+        /// Возвращает всех симов из хранилища.
+        /// </summary>
         public List<Sim> GetSims()
         {
             return _repository.ReadAll().ToList();
         }
+
         /// <summary>
-        /// Удаляет сима по его ID
+        /// Удаляет сима по ID. Если не найден — просто выходим.
         /// </summary>
-        /// <param name="id">Если пуст выходим</param>
         public void RemoveSims(int id)
         {
             var sim = _repository.ReadById(id);
-            if (sim == null)
-            {
-                return;
-            }
+            if (sim == null) return;
             _repository.Delete(sim);
         }
+
         /// <summary>
-        /// Изменяет данные существующего сима.
+        /// Обновляет поля сима по ID. Если не найден — ничего не делаем.
         /// </summary>
-        /// <param name="id">ID сима для изменения</param>
-        /// <param name="Nname">Новое имя</param>
-        /// <param name="Nage">Новый возраст</param>
-        /// <param name="Nsex">Новый пол</param>
-        /// <returns>выход если сим пуст null</returns>
         public void UpdateSim(int id, string Nname, int Nage, string Nsex)
         {
             var sim = _repository.ReadById(id);
-            if (sim == null)
-            {
-                return;
-            }
+            if (sim == null) return;
 
             sim.Name = Nname;
             sim.Age = Nage;
             sim.Sex = Nsex;
             _repository.Update(sim);
-        }
-
-
-        /// <summary>
-        /// Бизнес-функция: поиск всех симов по полу.
-        /// </summary>
-        /// <param name="sex">Пол для поиска.</param>
-        /// <returns>Список симов с указанным полом</returns>
-        public List<Sim> GetSex(string sex)
-        {
-            IEnumerable<Sim> allSims = _repository.ReadAll();
-            List<Sim> result = new List<Sim>();
-            foreach (var sim in allSims)
-            {
-                if (sim.Sex == sex)
-                {
-                    result.Add(sim);
-                }
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Бизнес-функция: поиск всех совершеннолетних симов (от 18 лет)
-        /// </summary>
-        /// <returns>Список совершеннолетних симо</returns>
-        public List<Sim> GetAdult()
-        {
-            IEnumerable<Sim> allSims = _repository.ReadAll();
-            List<Sim> result = new List<Sim>();
-            foreach (var sim in allSims)
-            {
-                if (sim.Age > 17)
-                {
-                    result.Add(sim);
-                }
-            }
-            return result;
         }
     }
 }

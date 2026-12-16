@@ -107,6 +107,7 @@
             textAge.Name = "textAge";
             textAge.Size = new Size(125, 27);
             textAge.TabIndex = 6;
+            textAge.TextChanged += textAge_TextChanged;
             // 
             // LabelName
             // 

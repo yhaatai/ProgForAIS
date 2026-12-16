@@ -1,6 +1,8 @@
 
 using Core;
 using DataAccessLayer;
+using Ninject;
+using Shared;
 using System;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -10,13 +12,16 @@ namespace WinFormsApp1
 {
     public partial class Form1 : Form
     {
-        private Logic logic;
+        private ILogic logic;
+        private IBLogic bLogic;
         public Form1()
         {
             InitializeComponent();
-            DataContext context = new DataContext();
-            logic = new Logic(new EntityRepository<Sim>(context));
-            //logic = new Logic(new DapperRepository<Sim>());
+
+            IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+            logic = ninjectKernel.Get<ILogic>();
+            bLogic = ninjectKernel.Get<IBLogic>();
+
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
@@ -89,12 +94,12 @@ namespace WinFormsApp1
         private void buttonGetsex_Click(object sender, EventArgs e)
         {
             String sex = textSex.Text;
-            dataGridView1.DataSource = logic.GetSex(sex);
+            dataGridView1.DataSource = bLogic.GetSex(sex);
         }
 
         private void buttonGetAdult_Click(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = logic.GetAdult();
+            dataGridView1.DataSource = bLogic.GetAdult();
         }
 
         // мусор
@@ -113,7 +118,12 @@ namespace WinFormsApp1
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-      
+
+        }
+
+        private void textAge_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

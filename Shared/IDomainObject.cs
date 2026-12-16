@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.Text;
 
 
-namespace Core
+namespace Shared
 {
+    /// <summary>
+    /// у сима обязан быть Id
+    /// </summary>
     public interface IDomainObject
     {
         int Id { get; set; }

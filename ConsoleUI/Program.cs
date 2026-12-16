@@ -1,8 +1,9 @@
 ﻿using Core;
+using DataAccessLayer;
+using Ninject;
+using Shared;
 using System;
 using System.Xml.Linq;
-using DataAccessLayer;
-
 
 namespace ConsoleUI
 {
@@ -10,10 +11,9 @@ namespace ConsoleUI
     {
         static void Main(string[] args)
         {
-            DataContext context = new DataContext();
-            Logic logic = new Logic(new EntityRepository<Sim>(context));
-            //Logic logic = new Logic(new DapperRepository<Sim>());
-
+            IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+            ILogic logic = ninjectKernel.Get<ILogic>(); // CRUD
+            IBLogic bLogic = ninjectKernel.Get<IBLogic>(); // Бизнес функции
             while (true)
             {
                 Console.Clear();
@@ -148,7 +148,7 @@ namespace ConsoleUI
                         Console.WriteLine("Error: введите корректный пол");
                         continue;
                     }
-                    var sims = logic.GetSex(sex);
+                    var sims = bLogic.GetSex(sex);
                     foreach (var sim in sims)
                     {
                         Console.WriteLine(sim.ToString()); // Печатаем каждого
@@ -157,7 +157,7 @@ namespace ConsoleUI
                 }
                 else if (x == 6)
                 {
-                    var sims = logic.GetAdult();
+                    var sims = bLogic.GetAdult();
                     if (sims.Count == 0)
                     {
                         Console.WriteLine("совершеннолетних нет.");

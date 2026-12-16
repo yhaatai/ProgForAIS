@@ -3,6 +3,7 @@ using Dapper;
 using System.Data;
 using Microsoft.Data.Sqlite;
 using Core;
+using Shared;
 
 namespace DataAccessLayer
 {

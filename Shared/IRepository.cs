@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Core;
 
-namespace Core
+namespace Shared
 {
     public interface IRepository<T> where T : class, IDomainObject, new()
     {

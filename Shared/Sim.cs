@@ -1,4 +1,4 @@
-﻿namespace Core
+﻿namespace Shared
 {
     public class Sim : IDomainObject
     {
@@ -15,7 +15,7 @@
         /// </summary>
         public int Age { get; set; }
         /// <summary>
-        /// Секс сима
+        /// Секс сима ехехех
         /// </summary>
         public string Sex { get; set; }
 

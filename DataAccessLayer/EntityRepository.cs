@@ -2,6 +2,7 @@
 using System.Linq;
 using Core;
 using Microsoft.EntityFrameworkCore;
+using Shared;
 
 namespace DataAccessLayer
 {
