@@ -5,15 +5,17 @@ using Shared;
 namespace Core
 {
     /// <summary>
-    /// Фасад для CRUD-операций над симами.
-    /// Сам ничего не знает про EF/Dapper — работает только через IRepository.
+    /// Фасад для CRUD-операций над симами
+    /// Сам ничего не знает про EF/Dapper — работает только через IRepository
     /// </summary>
     public class Logic : ILogic
     {
         private readonly IRepository<Sim> _repository;
-        public Logic(IRepository<Sim> repository)
+        private readonly IBLogic bLogic;
+        public Logic(IRepository<Sim> repository, IBLogic bLogic)
         {
             _repository = repository;
+            this.bLogic = bLogic;
         }
 
         /// <summary>
@@ -56,5 +58,8 @@ namespace Core
             sim.Sex = Nsex;
             _repository.Update(sim);
         }
+
+        public List<Sim> GetSex(string sex) => bLogic.GetSex(sex);
+        public List<Sim> GetAdult() => bLogic.GetAdult();
     }
 }

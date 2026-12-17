@@ -3,7 +3,7 @@
 namespace Shared
 {
     /// <summary>
-    /// Интерфейс для бизнес-функций.
+    /// Интерфейс для бизнес функций.
     /// </summary>
     public interface IBLogic
     {

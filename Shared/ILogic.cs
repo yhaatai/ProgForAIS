@@ -5,7 +5,7 @@ namespace Shared
     /// <summary>
     /// Интерфейс для CRUD
     /// </summary>
-    public interface ILogic
+    public interface ILogic : IBLogic
     {
         void AddSims(string name, int age, string sex);
         List<Sim> GetSims();

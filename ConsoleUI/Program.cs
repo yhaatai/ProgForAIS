@@ -12,8 +12,7 @@ namespace ConsoleUI
         static void Main(string[] args)
         {
             IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-            ILogic logic = ninjectKernel.Get<ILogic>(); // CRUD
-            IBLogic bLogic = ninjectKernel.Get<IBLogic>(); // Бизнес функции
+            ILogic logic = ninjectKernel.Get<ILogic>();
             while (true)
             {
                 Console.Clear();
@@ -148,7 +147,7 @@ namespace ConsoleUI
                         Console.WriteLine("Error: введите корректный пол");
                         continue;
                     }
-                    var sims = bLogic.GetSex(sex);
+                    var sims = logic.GetSex(sex);
                     foreach (var sim in sims)
                     {
                         Console.WriteLine(sim.ToString()); // Печатаем каждого
@@ -157,7 +156,7 @@ namespace ConsoleUI
                 }
                 else if (x == 6)
                 {
-                    var sims = bLogic.GetAdult();
+                    var sims = logic.GetAdult();
                     if (sims.Count == 0)
                     {
                         Console.WriteLine("совершеннолетних нет.");

@@ -100,6 +100,7 @@
             textSex.Name = "textSex";
             textSex.Size = new Size(125, 27);
             textSex.TabIndex = 5;
+            textSex.TextChanged += textSex_TextChanged;
             // 
             // textAge
             // 
@@ -191,10 +192,10 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(326, 241);
+            dataGridView1.Location = new Point(326, 170);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(707, 188);
+            dataGridView1.Size = new Size(707, 300);
             dataGridView1.TabIndex = 16;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 

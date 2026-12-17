@@ -9,8 +9,8 @@ namespace DataAccessLayer
         public override void Load()
         {
             Bind<IRepository<Sim>>().To<EntityRepository<Sim>>().InSingletonScope();
-            Bind<ILogic>().To<Logic>().InSingletonScope();
             Bind<IBLogic>().To<BLogic>().InSingletonScope();
+            Bind<ILogic>().To<Logic>().InSingletonScope();
         }
     }
 }
