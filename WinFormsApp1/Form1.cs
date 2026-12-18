@@ -10,94 +10,79 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace WinFormsApp1
 {
-    public partial class Form1 : Form
+    public partial class Form1 : Form, IView
     {
-        private ILogic logic;
         public Form1()
         {
             InitializeComponent();
+        }
+        /// <summary>
+        /// Это все события, которые будет использовать Presenter
+        /// Короче просто реализуем интерфейс IView.cs
+        /// </summary>
+        public event EventHandler AddClicked;
+        public event EventHandler DeleteClicked;
+        public event EventHandler ShowClicked;
+        public event EventHandler UpdateClicked;
+        public event EventHandler GetSexClicked;
+        public event EventHandler GetAdultClicked;
 
-            IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-            logic = ninjectKernel.Get<ILogic>();
+        public string SimName { get { return textName.Text; } }
+        public string AgeText { get { return textAge.Text; } }
+        public string Sex { get { return textSex.Text; } }
+        public string IdText { get { return textId.Text; } }
+
+        public void SetSims(IEnumerable<SimDto> sims)
+        {
+            dataGridView1.DataSource = sims;
+        }
+
+        public void ShowMessage(string message)
+        {
+            MessageBox.Show(message);
+        }
+
+
+
+
+
+
+
+
+        private void buttonAdd_Click(object sender, EventArgs e)
+        {
+            AddClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
         {
-            int id;
-            if (!int.TryParse(textId.Text, out id))
-            {
-                MessageBox.Show("ВВЕДИ ID");
-            }
-            logic.RemoveSims(id);
-            textName.Clear();
-            textAge.Clear();
-            textSex.Clear();
-            textId.Clear();
-
-            dataGridView1.DataSource = logic.GetSims();
+            DeleteClicked?.Invoke(this, EventArgs.Empty);
         }
 
-        private void buttonAdd_Click(object sender, EventArgs e)
-        {
-            string name = textName.Text;
-            int age;
-            if (!int.TryParse(textAge.Text, out age))
-            {
-                MessageBox.Show("ВВЕДИ ЧИСЛО");
-            }
-
-            string sex = textSex.Text;
-            logic.AddSims(name, age, sex);
-            textName.Clear();
-            textAge.Clear();
-            textSex.Clear();
-            textId.Clear();
-
-            dataGridView1.DataSource = logic.GetSims();
-        }
         private void buttonShow_Click(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = logic.GetSims();
+            ShowClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonUpdate_Click(object sender, EventArgs e)
         {
-            int id;
-            if (!int.TryParse(textId.Text, out id))
-            {
-                MessageBox.Show("ВВЕДИ ID");
-                return;
-            }
-            String Nname = textName.Text;
-            int Nage;
-            if (string.IsNullOrEmpty(Nname))
-            {
-                MessageBox.Show("ВВЕДИ ИМЯ");
-            }
-            String Nsex = textSex.Text;
-            if (!int.TryParse(textAge.Text, out Nage))
-            {
-                MessageBox.Show("ВВЕДИ ЧИСЛО");
-            }
-            logic.UpdateSim(id, Nname, Nage, Nsex);
-            textName.Clear();
-            textAge.Clear();
-            textSex.Clear();
-            textId.Clear();
-
-            dataGridView1.DataSource = logic.GetSims();
+            UpdateClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonGetsex_Click(object sender, EventArgs e)
         {
-            String sex = textSex.Text;
-            dataGridView1.DataSource = logic.GetSex(sex);
+            GetSexClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonGetAdult_Click(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = logic.GetAdult();
+            GetAdultClicked?.Invoke(this, EventArgs.Empty);
         }
+
+
+
+
+
 
         // мусор
         private void textId_TextChanged(object sender, EventArgs e)
