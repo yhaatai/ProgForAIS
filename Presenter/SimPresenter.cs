@@ -50,7 +50,7 @@ namespace Presenter
                 view.ShowMessage("ВВЕДИ ID");
                 return;
             }
-            logic.RemoveSims(id);
+            logic.RemoveSims(id);   
         }
 
         private void OnShow(object sender, EventArgs e)
