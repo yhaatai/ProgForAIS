@@ -19,7 +19,7 @@ namespace Core
         }
 
         /// <summary>
-        /// Добавляет нового сима.
+        /// Добавляет нового сима
         /// </summary>
         public void AddSims(string name, int age, string sex)
         {
@@ -36,7 +36,7 @@ namespace Core
         }
 
         /// <summary>
-        /// Удаляет сима по ID. Если не найден — просто выходим.
+        /// Удаляет сима по ID. Если не найден — просто выходим
         /// </summary>
         public void RemoveSims(int id)
         {
@@ -46,7 +46,7 @@ namespace Core
         }
 
         /// <summary>
-        /// Обновляет поля сима по ID. Если не найден — ничего не делаем.
+        /// Обновляет поля сима по ID. Если не найден — ничего не делаем
         /// </summary>
         public void UpdateSim(int id, string Nname, int Nage, string Nsex)
         {

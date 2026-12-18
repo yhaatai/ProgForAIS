@@ -16,7 +16,7 @@ namespace Core
         }
 
         /// <summary>
-        /// Возвращает всех симов указанного пола.
+        /// Возвращает всех симов указанного пола
         /// </summary>
         public List<Sim> GetSex(string sex)
         {
