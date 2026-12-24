@@ -42,13 +42,6 @@ namespace WinFormsApp1
             MessageBox.Show(message);
         }
 
-
-
-
-
-
-
-
         private void buttonAdd_Click(object sender, EventArgs e)
         {
             AddClicked?.Invoke(this, EventArgs.Empty);
